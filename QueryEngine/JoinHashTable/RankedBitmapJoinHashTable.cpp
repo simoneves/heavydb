@@ -2345,7 +2345,7 @@ llvm::Value* RankedBitmapJoinHashTable::codegenSlot(const CompilationOptions& co
       HashJoin::codegenColOrStringOper(outer_expr_.get(), {}, code_generator, co);
   auto cgen_state = executor_->getCgenStatePtr();
   auto hash_ptr = HashJoin::codegenHashTableLoad(index, executor_);
-  auto hash_ptr_ty = llvm::Type::getInt8PtrTy(cgen_state->context_);
+  auto hash_ptr_ty = get_int_ptr_type(8, cgen_state->context_);
   llvm::Value* hash_buff{nullptr};
   if (hash_ptr->getType()->isPointerTy()) {
     hash_buff = cgen_state->ir_builder_.CreatePointerCast(hash_ptr, hash_ptr_ty);
@@ -2363,9 +2363,9 @@ llvm::Value* RankedBitmapJoinHashTable::codegenSlot(const CompilationOptions& co
   auto& context = cgen_state->context_;
   auto i32_ty = get_int_type(32, context);
   auto i64_ty = get_int_type(64, context);
-  auto i8_ptr_ty = llvm::Type::getInt8PtrTy(context);
-  auto i32_ptr_ty = llvm::Type::getInt32PtrTy(context);
-  auto i64_ptr_ty = llvm::Type::getInt64PtrTy(context);
+  auto i8_ptr_ty = get_int_ptr_type(8, context);
+  auto i32_ptr_ty = get_int_ptr_type(32, context);
+  auto i64_ptr_ty = get_int_ptr_type(64, context);
   auto invalid_slot = cgen_state->llInt(int64_t(-1));
   auto min_val = cgen_state->llInt(col_range_.getIntMin());
   auto max_val = cgen_state->llInt(col_range_.getIntMax());
@@ -2513,7 +2513,7 @@ HashJoinMatchingSet RankedBitmapJoinHashTable::codegenMatchingSet(
       HashJoin::codegenColOrStringOper(outer_expr_.get(), {}, code_generator, co);
   auto cgen_state = executor_->getCgenStatePtr();
   auto hash_ptr = HashJoin::codegenHashTableLoad(index, executor_);
-  auto hash_ptr_ty = llvm::Type::getInt8PtrTy(cgen_state->context_);
+  auto hash_ptr_ty = get_int_ptr_type(8, cgen_state->context_);
   llvm::Value* hash_buff{nullptr};
   if (hash_ptr->getType()->isPointerTy()) {
     hash_buff = cgen_state->ir_builder_.CreatePointerCast(hash_ptr, hash_ptr_ty);
@@ -2531,9 +2531,9 @@ HashJoinMatchingSet RankedBitmapJoinHashTable::codegenMatchingSet(
   auto& context = cgen_state->context_;
   auto i32_ty = get_int_type(32, context);
   auto i64_ty = get_int_type(64, context);
-  auto i8_ptr_ty = llvm::Type::getInt8PtrTy(context);
-  auto i32_ptr_ty = llvm::Type::getInt32PtrTy(context);
-  auto i64_ptr_ty = llvm::Type::getInt64PtrTy(context);
+  auto i8_ptr_ty = get_int_ptr_type(8, context);
+  auto i32_ptr_ty = get_int_ptr_type(32, context);
+  auto i64_ptr_ty = get_int_ptr_type(64, context);
   auto min_val = cgen_state->llInt(col_range_.getIntMin());
   auto max_val = cgen_state->llInt(col_range_.getIntMax());
   const auto key_i64 = cgen_state->castToTypeIn(key_lv, 64);

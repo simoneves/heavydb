@@ -658,7 +658,7 @@ llvm::Value* BitmapJoinHashTable::codegenSlot(const CompilationOptions& co,
       HashJoin::codegenColOrStringOper(outer_expr_.get(), {}, code_generator, co);
   auto cgen_state = executor_->getCgenStatePtr();
   auto hash_ptr = HashJoin::codegenHashTableLoad(index, executor_);
-  auto bitmap_ptr_ty = llvm::Type::getInt8PtrTy(cgen_state->context_);
+  auto bitmap_ptr_ty = get_int_ptr_type(8, cgen_state->context_);
   llvm::Value* bitmap_ptr{nullptr};
   if (hash_ptr->getType()->isPointerTy()) {
     bitmap_ptr = cgen_state->ir_builder_.CreatePointerCast(hash_ptr, bitmap_ptr_ty);
