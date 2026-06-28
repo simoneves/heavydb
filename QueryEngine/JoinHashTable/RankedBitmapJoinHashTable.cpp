@@ -2668,7 +2668,7 @@ HashJoinMatchingSet RankedBitmapJoinHashTable::codegenMatchingSet(
   error_phi->addIncoming(cgen_state->llInt(int32_t(0)), missing_exit_bb);
   error_phi->addIncoming(error_code, present_exit_bb);
 
-  return {elements_phi, count_phi, slot_phi, error_phi};
+  return HashJoinMatchingSet{elements_phi, count_phi, slot_phi, error_phi};
 }
 
 std::string RankedBitmapJoinHashTable::toString(const ExecutorDeviceType device_type,

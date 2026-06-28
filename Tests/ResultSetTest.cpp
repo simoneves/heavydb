@@ -5391,8 +5391,8 @@ TEST(SharedMemoryPolicy, InitAndReductionIRUseTheSamePhysicalLayout) {
       if (const auto* call = llvm::dyn_cast<llvm::CallInst>(&inst)) {
         const auto* callee = call->getCalledFunction();
         ASSERT_NE(nullptr, callee);
-        if (callee->getName().startswith("agg_")) {
-          EXPECT_TRUE(callee->getName().endswith("_shared"));
+        if (callee->getName().starts_with("agg_")) {
+          EXPECT_TRUE(callee->getName().ends_with("_shared"));
           ++shared_calls;
         }
       } else if (const auto* cas = llvm::dyn_cast<llvm::AtomicCmpXchgInst>(&inst)) {

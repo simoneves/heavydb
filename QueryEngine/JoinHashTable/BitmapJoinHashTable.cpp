@@ -690,7 +690,7 @@ llvm::Value* BitmapJoinHashTable::codegenSlot(const CompilationOptions& co,
 HashJoinMatchingSet BitmapJoinHashTable::codegenMatchingSet(const CompilationOptions&,
                                                             const size_t) {
   UNREACHABLE();
-  return {nullptr, nullptr, nullptr, nullptr};
+  return HashJoinMatchingSet{nullptr, nullptr, nullptr, nullptr};
 }
 
 std::string BitmapJoinHashTable::toString(const ExecutorDeviceType device_type,
