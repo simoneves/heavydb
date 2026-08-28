@@ -263,7 +263,7 @@ void translate_body(const std::vector<std::unique_ptr<Instruction>>& body,
       auto* memcpy_size = mapped_value(memcpy->size(), m);
       if (reduction_code.shared_group_key_count) {
         const auto count = reduction_code.shared_group_key_count;
-        CHECK_EQ(reduction_code.module->getTargetTriple(), "nvptx64-nvidia-cuda");
+        CHECK_EQ(reduction_code.module->getTargetTriple().str(), "nvptx64-nvidia-cuda");
         CHECK_EQ(llvm::cast<llvm::ConstantInt>(memcpy_size)->getZExtValue(),
                  count * sizeof(int64_t));
         auto& builder = cgen_state->ir_builder_;

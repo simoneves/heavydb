@@ -866,7 +866,7 @@ void reuse_ranked_bitmap_hash_tables(
 }
 
 llvm::Value* codegen_popcount32(CgenState* cgen_state, llvm::Value* val) {
-  auto popcount_func = llvm::Intrinsic::getDeclaration(
+  auto popcount_func = llvm::Intrinsic::getOrInsertDeclaration(
       cgen_state->module_, llvm::Intrinsic::ctpop, {val->getType()});
   return cgen_state->ir_builder_.CreateCall(popcount_func, {val});
 }

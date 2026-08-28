@@ -118,7 +118,7 @@ TEST(WideDecimalIR, NativeTermAndFinalizedProjection) {
       Analyzer::BinOper::make_wide_decimal_product(pair, factor(3, 18, 1));
   const auto signature = llvm::FunctionType::get(
       b.getInt32Ty(),
-      {b.getInt64Ty()->getPointerTo(), b.getInt64Ty(), b.getInt64Ty(), b.getInt64Ty()},
+      {typed_ptr_ty(b.getInt64Ty()), b.getInt64Ty(), b.getInt64Ty(), b.getInt64Ty()},
       false);
   for (const std::string name : {"pair", "triple", "term"}) {
     auto* row = llvm::Function::Create(
@@ -253,8 +253,7 @@ TEST(WideDecimalIR, ExplicitCastRoundsFullTermBeforeSum) {
     args.push_back(&arg);
   }
   b.CreateRet(b.CreateCall(native, args));
-  auto row_type =
-      llvm::FunctionType::get(i32, {i64->getPointerTo(), i64, i64, i64}, false);
+  auto row_type = llvm::FunctionType::get(i32, {typed_ptr_ty(i64), i64, i64, i64}, false);
   const auto co = CompilationOptions::defaults(ExecutorDeviceType::CPU);
   for (const bool three : {false, true}) {
     auto src = Analyzer::BinOper::make_wide_decimal_product(

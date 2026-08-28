@@ -928,6 +928,9 @@ void ResultSetReductionJIT::reduceOneEntryBaselineIdx(
   const auto serialized_varlen_buffer_arg = ir_reduce_one_entry_idx->arg(6);
   const auto row_bytes = ir_reduce_one_entry_idx->addConstant<ConstantInt>(
       get_row_bytes(query_mem_desc_), Type::Int64);
+  // get_group_value_reduction_rt() takes the row size as a uint32_t.
+  const auto row_bytes_i32 = ir_reduce_one_entry_idx->addConstant<ConstantInt>(
+      get_row_bytes(query_mem_desc_), Type::Int32);
   const auto that_entry_idx_64 =
       that_entry_idx->type() == Type::Int64
           ? that_entry_idx
@@ -966,7 +969,7 @@ void ResultSetReductionJIT::reduceOneEntryBaselineIdx(
           that_buff,
           that_entry_idx,
           that_entry_count,
-          row_bytes,
+          row_bytes_i32,
           this_targets_ptr_i64_ptr,
           this_is_empty_ptr},
       "");
@@ -1384,7 +1387,7 @@ ReductionCode GpuReductionHelperJIT::codegen() const {
   // CHECK(executor->thread_id_ == logger::thread_id());  // do we need compilation mutex?
   cgen_state->set_module_shallow_copy(executor->get_rt_module());
   reduction_code.module = cgen_state->module_;
-  reduction_code.module->setTargetTriple("nvptx64-nvidia-cuda");
+  reduction_code.module->setTargetTriple(llvm::Triple("nvptx64-nvidia-cuda"));
 
   AUTOMATIC_IR_METADATA(cgen_state);
   auto ir_is_empty = create_llvm_function(reduction_code.ir_is_empty.get(), cgen_state);
