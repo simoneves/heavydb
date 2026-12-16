@@ -49,7 +49,7 @@ RUN if command -v apt-get >/dev/null; then \
             python3.10-venv \
             libpython3.10 && \
         update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-17 100 && \
-        clang_resource_dir="$(llvm-config-17 --print-resource-dir)" && \
+        clang_resource_dir="$(clang-17 -print-resource-dir)" && \
         mkdir -p /usr/local/include && \
         ln -sfn "$clang_resource_dir/include" /usr/local/include/clang-resource && \
         apt-get remove --purge -y && \
