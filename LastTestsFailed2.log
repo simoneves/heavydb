@@ -1,0 +1,8 @@
+21:CorrelatedSubqueryTest
+40:ExecuteTest
+56:GroupByTest
+66:ParallelExecutorsTest
+67:ParallelExecutorsResourceMgrTest
+73:ResultSetTest
+75:RuntimeInterruptTest
+85:TableFunctionsTest
